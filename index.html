@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SparkEnglish — Тренажёр составления фраз</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast" class="toast">✨ +10 XP! Так держать!</div>
+
+<button class="btn btn-soft top-right-corner-btn" onclick="loadOnlineSentence()">🌐 Новая фраза из сети</button>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo-badge">🚀</div>
+      <div class="brand-title">
+        <h1>SparkEnglish</h1>
+        <span>Твой дружелюбный путь от A2 к уверенному B1</span>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">🔥 <span id="streak-count">1</span> дн.</div>
+      <div class="stat-pill xp-progress-wrap">
+        <span>⭐ Ур. <b id="level-num">1</b></span>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+        <span id="xp-num" style="font-size:0.78rem; color:var(--muted)">0 XP</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="tab-sentences" class="section active">
+    <div class="card">
+      <div class="section-header">
+        <div>
+          <h2>🧩 Конструктор предложений</h2>
+          <p>Собирай английские фразы из кубиков, слушай произношение и пополняй базу новыми фразами из сети.</p>
+        </div>
+      </div>
+
+      <div id="sent-main-view">
+        <div class="sentence-prompt-box">
+          <div style="margin-bottom:8px;">
+            <span id="sent-progress" style="font-size:0.85rem; font-weight:700; color:var(--primary);">Задание 1</span>
+          </div>
+          <div style="font-size:1.3rem; font-weight:800;" id="sent-ru"></div>
+        </div>
+
+        <!-- Кубики слов -->
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Твоё предложение (нажимай на слова, чтобы добавить или убрать):</div>
+        <div class="drop-zone" id="sent-dropzone"></div>
+        <div class="word-bank" id="sent-wordbank"></div>
+
+        <!-- Кнопки действий -->
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="checkSentence()">Проверить ✨</button>
+          <button class="btn btn-soft" onclick="giveHint()">💡 Подсказка</button>
+          <button class="btn btn-outline" onclick="speakAnswer()">🔊 Послушать</button>
+          <button class="btn btn-soft" onclick="toggleArchive()">📁 Архив выученного</button>
+          <button class="btn btn-outline" onclick="nextSentence()">Следующее задание ➡</button>
+        </div>
+
+        <div id="sent-feedback"></div>
+      </div>
+
+      <div id="sent-archive-view" style="display:none; margin-top:20px;"></div>
+    </div>
+  </section>
+</main>
+
+<script src="sentences_data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
