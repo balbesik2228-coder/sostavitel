@@ -1,11 +1,10 @@
 const SENTENCES_DATA = [
-  // --- Present Simple ---
   {
     ru: "Я обычно пью кофе утром, но сегодня я пью чай.",
     topic: "Present Simple vs Continuous", tip: "Для «обычно» берем простое время (drink), для «сегодня» — длительное (am drinking).",
     accepted: ["I usually drink coffee in the morning but today I am drinking tea", "I usually have coffee in the morning but today I am having tea"],
     words: ["I", "usually", "drink", "coffee", "in", "the", "morning", "but", "today", "I'm", "drinking", "tea"]
-  },
+ },
   {
     ru: "Она работает в больнице.",
     topic: "Present Simple", tip: "Факт/регулярное действие. She = глагол с окончанием -s.",
